@@ -57,7 +57,7 @@ Pour rappel, on utilise seulement un décodeur donc il faut envoyer par interval
 
 a) On récupère les dizaines et les unités de notre température :     
     - **dizaines** : `temperature / 10 % 10`.     
-    - ** unités** : `temperature % 10`.     
+    - **unités** : `temperature % 10`.     
  
 b) On envoie d'abord les dizaines à la _sortie d_.             
 c) On allume l'afficheur des dizaines en plaçant à **l'état haut** la sortie allant vers le transistor relié à cet afficheur.     
