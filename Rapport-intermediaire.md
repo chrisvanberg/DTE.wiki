@@ -36,7 +36,7 @@ Pour programmer le contrôleur, nous avons utiliser **CCS**, un compilateur C.
 Celui-ci dispose d'une fonction plutôt intéressante, le PIC Wizard qui permet d'initialiser facilement le contrôleur de notre PIC sans devoir le faire "manuellement" dans le code C.
 
 Premièrement, on lit l'entrée du convertisseur analogique/numérique.      
-Toutefois, il faut faire attention à plusieurs point :    
+Toutefois, il faut faire attention à plusieurs points :    
 
 - `sonde2.h` nous indique que l'entrée ADC est codée sur **10bits** : `#device ADC=10`.
 - **10bits**, ça veut dire que nous recevons un nombre entre 0 et 1023.
@@ -45,4 +45,23 @@ Toutefois, il faut faire attention à plusieurs point :
 
 La formule est donc la suivante `((ADC * 5 * 1024) / 100)` où `ADC: entrée du CAN, 5: 5V, 1024: 2^10`.     
 Or **5 * 1024 / 100** correspond à la constante **0.48875855327**. C'est pourquoi celle-ci figure dans le code du contrôleur. 
+
+
+Deuxièmement, on vérifie quelle LED il faut allumer / faire clignoter.
+Pour cela, si la température passe un certains seuil, on met la sortie de la LED verte au niveau bas et celle de la LED rouge au niveau haut. le circuit 555 s'occupe de faire clignoter la bonne LED.
+Par contre, si la température ne dépasse pas ce seuil, on place simplement la sortie de la LED verte à l'état haut.     
+Cette dernière, à l'état haut, place le **circuit 555 en mode reset**, la LED rouge est donc constamment éteinte lorsque l'autre est allumée.
+
+Troisièmement, il faut envoyer à la sortie d _(output_d)_ la température. 
+Pour rappel, on utilise seulement un décodeur donc il faut envoyer par intervalle les dizaines puis les unités.
+
+1) On récupère les dizaines et les unités de notre température :     
+    - **dizaines** : `temperature / 10 % 10`.     
+    - ** unités** : `temperature % 10`.     
  
+2) On envoie d'abord les dizaines à la _sortie d_.             
+3) On allume l'afficheur des dizaines en plaçant à **l'état haut** la sortie allant vers le transistor relié à cet afficheur.     
+4) On éteint l'afficheur des unités en plaçant à **l'état bas** la sortie allant vers le transistor relié à cet afficheur
+5) On laisse le nombre affiché pendant 10ms : `delay_ms(10)`.
+
+6) On suit le même schéma que les étapes 2,3,4,5 pour l'affichage des unités. 
