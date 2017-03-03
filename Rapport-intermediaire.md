@@ -18,7 +18,8 @@
 En ce qui concerne Proteus, le schéma est finalisé.
 
 Nous avons premièrement utilisé un ampli-op LM741 afin d'amplifier le signal de la sonde de température (LM35).
-Celui-ci permet en effet d'avoir une bien meilleure précision en faisant passer le range [0 - 1V] à un range [0 - 5V] (le PIC 14F458 travaille sur 5V ndlr).
+Celui-ci permet en effet d'avoir une bien meilleure précision en faisant passer le range [0 - 1V] à un range [0 - 5V] 
+\(le PIC 14F458 travaille sur 5V ndlr).    
 
 Ensuite, nous avons utilisés une 555 afin de faire clignoter la led rouge en cas d'alerte. Il est en effet, de plus propre d'utiliser le matériel que nous avons à disposition et que nous avons de plus étudier au cours plutôt que de gérer le clignotement de manière logiciel.
 La 555 dispose de 2 résistance (1k et 100k) ce qui permet d'avoir un rapport de forme de +/- 50%. Par conséquent, le temps haut (led allumée) est égale au temps bas (led éteinte). 
