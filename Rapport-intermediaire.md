@@ -37,7 +37,7 @@ Celui-ci dispose d'une fonction plutôt intéressante, le PIC Wizard qui permet 
 
 Pour l'instant, le code servant à la simulation (clignotement / allumage des LEDS, lecture / affichage de la température) est complet et fonctionne.         
 Par contre, le code servant à la communication avec l'interface JAVA n'est pas complet.        
-_C'est pourquoi nous avons dans un premier hardcodé le seuil de température._
+_C'est pourquoi nous avons dans un premier temps hardcodé le seuil de température._
 
 Premièrement, on lit l'entrée du convertisseur analogique/numérique.      
 Toutefois, il faut faire attention à plusieurs points :    
