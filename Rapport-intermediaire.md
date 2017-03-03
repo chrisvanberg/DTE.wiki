@@ -15,4 +15,16 @@
 
 ## Etat d'avancement de la simulation:
 
+En ce qui concerne Proteus, le schéma est finalisé.
+
+Nous avons premièrement utilisé un ampli-op LM741 afin d'amplifier le signal de la sonde de température (LM35).
+Celui-ci permet en effet d'avoir une bien meilleure précision en faisant passer le range [0 - 1V] à un range [0 - 5V] (le PIC 14F458 travaille sur 5V ndlr).
+
+Ensuite, nous avons utilisés une 555 afin de faire clignoter la led rouge en cas d'alerte. Il est en effet, de plus propre d'utiliser le matériel que nous avons à disposition et que nous avons de plus étudier au cours plutôt que de gérer le clignotement de manière logiciel.
+La 555 dispose de 2 résistance (1k et 100k) ce qui permet d'avoir un rapport de forme de +/- 50%. Par conséquent, le temps haut (led allumée) est égale au temps bas (led éteinte). 
+Cette puce dispose également d'un condensateur 5uF qui permet, associé aux résistances d'obtenir un fréquence de 1Hz, soit un clignotement toute les secondes.
+
+Par ailleurs, nous avons utilisé un seul décodeur BCD (pour 2 afficheurs) qui, associé avec 2 transistors, permet de multiplexer les 2 chiffres de la température (à savoir les dizaines et les unités). Afin d'obtenir un affichage fluide, nous jouons sur la persistance rétinienne, en effet, les écrans allumés / éteins à la fréquence de 100Hz (soit un temps de 10ms). A cette fréquence, l'oeil est incapable de remarquer le clignotement des écrans.
+Toutefois, il est important de noter que cette dernière affirmation n'est vraie seulement en condition réelle. Lors de la simulation sur Proteus, nous n'avons pas été capable d'obtenir un affichage fluide dû à la lenteur de cette première. D'ailleurs, souvent, un message d'avertissement apparaît dans Proteus indiquant que la simulation ne fonctionne pas en "temps réel" dû à une surcharge du processeur.
+
 ## Etat d'avancement de la programmation:
