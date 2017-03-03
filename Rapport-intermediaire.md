@@ -17,6 +17,8 @@
 
 En ce qui concerne Proteus, le schéma est finalisé.    
 
+![Schéma Proteus](http://imgur.com/w5v5lZA)
+
 Nous avons premièrement utilisé un ampli-op _LM741_ afin d'amplifier le signal de la sonde de température (_LM35_).
 Celui-ci permet en effet d'avoir une bien meilleure précision en faisant passer le range _[0 - 1V]_ à un range _[0 - 5V]_ 
 \(le _PIC 14F458_ travaille sur **5V** ndlr).    
