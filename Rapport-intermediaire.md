@@ -66,7 +66,7 @@ a) On récupère les dizaines et les unités de notre température :
  
 b) On envoie d'abord les dizaines à la _sortie d_.             
 c) On allume l'afficheur des dizaines en plaçant à **l'état haut** la sortie allant vers le transistor relié à cet afficheur.     
-d) On éteint l'afficheur des unités en plaçant à **l'état bas** la sortie allant vers le transistor relié à cet afficheur
+d) On éteint l'afficheur des unités en plaçant à **l'état bas** la sortie allant vers le transistor relié à cet afficheur    
 e) On laisse le nombre affiché pendant 10ms : `delay_ms(10)`.
 
 f) On suit le même schéma que les étapes b, c, d, e pour l'affichage des unités. 
