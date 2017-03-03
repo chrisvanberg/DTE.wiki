@@ -35,7 +35,8 @@ Toutefois, il est important de noter que cette dernière affirmation n'est vraie
 Pour programmer le contrôleur, nous avons utiliser **CCS**, un compilateur C.
 Celui-ci dispose d'une fonction plutôt intéressante, le PIC Wizard qui permet d'initialiser facilement le contrôleur de notre PIC sans devoir le faire "manuellement" dans le code C.
 
-Premièrement, on lit l'entrée du convertisseur analogique/numérique. Toutefois, il faut faire attention à plusieurs point.
+Premièrement, on lit l'entrée du convertisseur analogique/numérique.      
+Toutefois, il faut faire attention à plusieurs point :    
 
 - `sonde2.h` nous indique que l'entrée ADC est codée sur **10bits** : `#device ADC=10`.
 - **10bits**, ça veut dire que nous recevons un nombre entre 0 et 1023.
