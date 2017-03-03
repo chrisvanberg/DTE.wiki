@@ -29,3 +29,19 @@ Par ailleurs, nous avons utilisé un seul décodeur BCD (pour 2 afficheurs) qui,
 Toutefois, il est important de noter que cette dernière affirmation n'est vraie seulement en condition réelle. Lors de la simulation sur Proteus, nous n'avons pas été capable d'obtenir un affichage fluide dû à la lenteur de cette première. D'ailleurs, souvent, un message d'avertissement apparaît dans Proteus indiquant que la simulation ne fonctionne pas en "temps réel" dû à une surcharge du processeur.
 
 ## Etat d'avancement de la programmation:
+
+### Contrôleur PIC (C): 
+
+Pour programmer le contrôleur, nous avons utiliser **CCS**, un compilateur C.
+Celui-ci dispose d'une fonction plutôt intéressante, le PIC Wizard qui permet d'initialiser facilement le contrôleur de notre PIC sans devoir le faire "manuellement" dans le code C.
+
+Premièrement, on lit l'entrée du convertisseur analogique/numérique. Toutefois, il faut faire attention à plusieurs point.
+
+- `sonde2.h` nous indique que l'entrée ADC est codée sur **10bits** : `#device ADC=10`.
+- **10bits**, ça veut dire que nous recevons un nombre entre 0 et 1023.
+- Nous voulons travailler sur un range entre **0°C et 100°C**.
+- N'oublions pas que nous travaillons sur une tension de **5V**.
+
+La formule est donc la suivante `((ADC * 5 * 1024) / 100)` où `ADC: entrée du CAN, 5: 5V, 1024: 2^10`.     
+Or **5 * 1024 / 100** correspond à la constante **0.48875855327**. C'est pourquoi celle-ci figure dans le code du contrôleur. 
+ 
