@@ -35,7 +35,8 @@ Toutefois, il est important de noter que cette dernière affirmation n'est vraie
 Pour programmer le contrôleur, nous avons utiliser **CCS**, un compilateur C.
 Celui-ci dispose d'une fonction plutôt intéressante, le PIC Wizard qui permet d'initialiser facilement le contrôleur de notre PIC sans devoir le faire "manuellement" dans le code C.
 
-Pour l'instant, le code servant à la simulation (clignotement / allumage des LEDS, lecture / affichage de la température) est complet et fonctionne. Par contre, le code servant à la communication avec l'interface JAVA n'est pas complet. 
+Pour l'instant, le code servant à la simulation (clignotement / allumage des LEDS, lecture / affichage de la température) est complet et fonctionne.         
+Par contre, le code servant à la communication avec l'interface JAVA n'est pas complet.        
 _C'est pourquoi nous avons dans un premier hardcodé le seuil de température._
 
 Premièrement, on lit l'entrée du convertisseur analogique/numérique.      
