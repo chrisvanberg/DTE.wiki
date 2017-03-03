@@ -47,7 +47,8 @@ Toutefois, il faut faire attention à plusieurs points :
 - N'oublions pas que nous travaillons sur une tension de **5V**.
 
 La formule est donc la suivante `((ADC * 5 * 1024) / 100)` où `ADC: entrée du CAN, 5: 5V, 1024: 2^10`.     
-Or **5 * 1024 / 100** correspond à la constante **0.48875855327**. C'est pourquoi celle-ci figure dans le code du contrôleur. 
+Or **5 * 1024 / 100** correspond à la constante **0.48875855327**.     
+C'est pourquoi celle-ci figure dans le code du contrôleur. 
 
 
 Deuxièmement, on vérifie quelle LED il faut allumer / faire clignoter.
