@@ -3,7 +3,7 @@ ___
 
 | Tâche | Temps | Date de finalisation | Equipe | Resources | Etât |
 |:----------------------------:|:---------:|:--------------------:|:-------------------------:|-----------------------------|:-----------:|
-| Réalisation de la simulation | 17 heures | 7 mars 2017 | Mathieu R., Nathan D. | Proteus | TESTING |
+| Réalisation de la simulation | 17 heures | 7 mars 2017 | Mathieu R., Nathan D. | Proteus / CCS | TESTING |
 | Réalisation du dessin du PCB | 3 heures | 7 mars 2017 | Mathieu R., Nathan D. | Eagle | TESTING |
 | Documentation générale p1 | 4 heures | 7 mars 2017 | Mathieu R., Nathan D. | ... | STARTED |
 | Rapport Intermédiaire | 2 heures | 7 mars 2017 | Amélie C., Christophe VW. | ... | STARTED |
