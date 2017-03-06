@@ -5,13 +5,16 @@
 - Christophe Van Waesberghe
 - Amélie Courtin
 
-## Objectifs:
+## Objectifs
+Réaliser un PCB permettant d'obtenir la température ambiante. Une alerte doit être déclenchée si la température dépasse le seuil d'alerte. A travers une interface série (RS232) le PCB réalisé doit pouvoir communiquer avec une application développée en JAVA. Cette application reçoit d'une part, la température ambiance, le seuil actuellement configuré et indique si une alerte est en cours ou non. D'autre part, l'application doit pouvoir communiquer un autre seuil de température en fonction du choix de l'utilisateur.
 
 ## Répartition du travail:
-
+Voir le [planning](https://github.com/KeydownR/DTE/wiki/Planning)
 ## Schéma:
 
 ## Etat d'avancement générale:
+Le projet dans son ensemble à très bien démarré. La simulation à été testée et respecte le cahier des charges. Le dessin du PCB avec EAGLE à été rendu avec ce rapport et est prête à être imprimée. Le développement du code source du PIC est terminé. Il est actuellement testé en parallèle avec le développement de l'application JAVA afin de vérifier que le protocole de communication PIC<->Interface JAVA est complet et fonctionnel.
+L'application JAVA est en cours de développement. Réalisée suivant l'architecture MVC, une interface graphique et console seront proposé au client afin de donner une flexibilité d'utilisation et une possibilité future d'amélioration du projet.
 
 ## Etat d'avancement de la simulation:
 
