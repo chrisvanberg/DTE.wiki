@@ -11,6 +11,7 @@ Réaliser un PCB permettant d'obtenir la température ambiante. Une alerte doit 
 ## Répartition du travail:
 Voir le [planning](https://github.com/KeydownR/DTE/wiki/Planning)
 ## Schéma:
+![Schéma Board](https://docs.chrisv.be/DTE/board.png)
 
 ## Etat d'avancement générale:
 Le projet dans son ensemble à très bien démarré. La simulation à été testée et respecte le cahier des charges. Le dessin du PCB avec EAGLE à été rendu avec ce rapport et est prête à être imprimée. Le développement du code source du PIC est terminé. Il est actuellement testé en parallèle avec le développement de l'application JAVA afin de vérifier que le protocole de communication PIC<->Interface JAVA est complet et fonctionnel.
