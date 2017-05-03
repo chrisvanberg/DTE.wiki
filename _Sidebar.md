@@ -4,5 +4,5 @@
 1. **Rapport & Documents**  
  1. [**Rapport Intermédiaire**](https://github.com/KeydownR/DTE/wiki/Rapport-intermediaire)  
  1. [**Planning**](https://github.com/KeydownR/DTE/wiki/Planning)
-1. **Interface JAVA**  
+1. [**Interface JAVA**](https://github.com/KeydownR/DTE/wiki/Interface-JAVA)
  1. [**JavaDocs**](http://docs.chrisv.be/DTE/)
