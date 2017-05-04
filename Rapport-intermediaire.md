@@ -10,7 +10,8 @@ Réaliser un PCB permettant d'obtenir la température ambiante. Une alerte doit 
 
 ## Répartition du travail:
 Voir le [planning](https://github.com/KeydownR/DTE/wiki/Planning)
-## Schéma:
+## Schémas:
+![Schématic](http://i.imgur.com/YBlt66G.png)
 ![Schéma Board](https://docs.chrisv.be/DTE/board.png)
 
 ## Etat d'avancement générale:
