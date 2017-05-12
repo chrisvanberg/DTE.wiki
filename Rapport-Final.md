@@ -12,6 +12,8 @@ Cette puce dispose également d'un **condensateur** _5µF_ qui permet associé a
 
 Par ailleurs, nous avons utilisé un seul décodeur BCD (pour 2 afficheurs) qui, associé avec 2 transistors, permet de multiplexer les 2 chiffres de la température (à savoir les dizaines et les unités). Afin d'obtenir un affichage fluide, nous jouons sur la persistance rétinienne, en effet, les écrans allumés / éteins à la fréquence de _100Hz_ (soit un temps de _10ms_). A cette fréquence, l'oeil est incapable de remarquer le clignotement des écrans.      
 
+Enfin la max232 permet de convertir le `5V` du circuit en `12V` vers le port série et inversement.
+
 ### Schémas:
 ###### Proteus
 ![Schéma Proteus](http://i.imgur.com/MbGR9cL.png)
