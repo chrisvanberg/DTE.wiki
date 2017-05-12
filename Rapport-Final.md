@@ -1,2 +1,124 @@
 ### Descriptif du PCB : 
 
+Nous avons premièrement utilisé un ampli-op _LM741_ afin d'amplifier le signal de la sonde de température (_LM35_).      
+Celui-ci permet en effet d'avoir une bien meilleure précision en faisant passer le range _[0 - 1V]_ à un range _[0 - 5V]_ 
+\(le _PIC 18F458_ travaille sur **5V**).      
+En effet, en utilisant une résistance R3 de 4kOhm et une autre R2 de 1kOhm, nous obtenons un gain de 5X : `Gain = 1 + 4/1`
+
+Ensuite, nous avons utilisés une 555 afin de faire clignoter la led rouge en cas d'alerte. Il est en effet, plus "propre" d'utiliser le matériel que nous avons à disposition et que nous avons de plus étudier au cours plutôt que de gérer le clignotement de manière logiciel.         
+     
+La _555_ dispose de **2 résistances** (_1k_ et _100k_) ce qui permet d'avoir un rapport de forme de _+/- 50%_. Par conséquent, le temps haut (led allumée) est égale au temps bas (led éteinte).     
+Cette puce dispose également d'un **condensateur** _5µF_ qui permet associé aux résistances d'obtenir une fréquence de _1Hz_, soit un clignotement toute les secondes.
+
+Par ailleurs, nous avons utilisé un seul décodeur BCD (pour 2 afficheurs) qui, associé avec 2 transistors, permet de multiplexer les 2 chiffres de la température (à savoir les dizaines et les unités). Afin d'obtenir un affichage fluide, nous jouons sur la persistance rétinienne, en effet, les écrans allumés / éteins à la fréquence de _100Hz_ (soit un temps de _10ms_). A cette fréquence, l'oeil est incapable de remarquer le clignotement des écrans.      
+
+### Schémas:
+###### Proteus
+![Schéma Proteus](http://i.imgur.com/MbGR9cL.png)
+###### Eagle - Schematic
+![Schématic](http://i.imgur.com/YBlt66G.png)
+###### Eagle - Board
+![Schéma Board](https://docs.chrisv.be/DTE/board.png)
+
+### Code C
+
+```c
+#include <sonde2.h>
+#include <math.h>
+#include <string.h>
+#include <stdlib.h>
+#include <LCD.c>
+
+#define CONV_CST 0.48875855327
+#define TENS_DISPLAY PIN_E0
+#define UNITY_DISPLAY PIN_E1
+#define GREEN_LED PIN_C0
+#define RED_LED PIN_C1
+
+int simpleBCDConverter(value) {
+   // Shift tens from 4 bits to the left
+   // So we have ([Tens] [Unity]) XXXX XXXX
+   return ((value / 10 % 10 << 4) + value % 10);
+}
+
+/**
+ * Convert a number of 10 bits to its BCD equivalent
+ */
+void bitsToBCD(int value) {
+   int tens = value / 10 % 10;
+   int unity = value % 10;
+
+   output_d(tens);
+   output_high(TENS_DISPLAY);
+   output_low(UNITY_DISPLAY);
+   delay_ms(10);
+
+   output_d(unity);
+   output_low(TENS_DISPLAY);
+   output_high(UNITY_DISPLAY);
+   delay_ms(10);
+}
+
+/**
+ * Check temp level, and switch on the right led
+ */
+void checkLed(int temp, int treshld) {
+   // If temps is greater than treshold
+   // Blinking Red LED with 555 (astable)
+   if (temp >= treshld) {
+      output_low(GREEN_LED);
+      output_high(RED_LED);
+   } else { // Otherwise, green LED
+      output_high(GREEN_LED);
+   }
+}
+
+void main()
+{
+   setup_adc_ports(AN0);
+   set_adc_channel(0); // A0 connectï¿½ ï¿½ l'entrï¿½e analogique
+   setup_adc(ADC_CLOCK_INTERNAL);
+   setup_timer_0(RTCC_INTERNAL|RTCC_DIV_1|RTCC_8_BIT); // 51,2 us overflow
+   setup_timer_1(T1_INTERNAL|T1_DIV_BY_1); //13,1 ms overflow
+   setup_low_volt_detect(FALSE);
+
+   int temperature;
+   int treshld = 25;
+   char treshstr[10];
+   
+   // only sends treshold at start
+   printf("DTE.tresh:%d\r\n", treshld);
+
+   delay_ms(10);
+
+   while(TRUE) {
+      //delay_ms(10);
+      // Read the value from A/N converter (10bits [0 => 1023])
+      // And convert it to a range from 0 to 100 (°C)
+      // 0.48 => (5 / 1023) * 100
+      temperature = read_adc() * CONV_CST;
+      
+      // Check temp level
+      checkLed(temperature, treshld);
+
+      // Convert bits to BCD
+      // And show temp on 7 segment displays
+      bitsToBCD(temperature);
+      
+      // sends the temperature to JAVA interface forever
+      printf("DTE.temp:%d\r\n", temperature);
+      //printf("treshold update: %d\r\n", treshld);
+
+      // receives treshold from JAVA interface
+      gets(treshstr); // read string from rs232 (STDIN)
+      //treshstr = "30"; // prove that the problem seems to come from the terminal emulator
+      
+      //printf("treshold string: %s\r\n", treshstr);
+      treshld = atoi(treshstr);
+   }
+}
+```
+
+### Code JAVA
+
+
