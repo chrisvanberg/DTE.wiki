@@ -1,5 +1,6 @@
-### Descriptif du PCB : 
+### Descriptif du PCB et mode d'emploi : 
 
+###### Descriptif 
 Nous avons premièrement utilisé un ampli-op _LM741_ afin d'amplifier le signal de la sonde de température (_LM35_).      
 Celui-ci permet en effet d'avoir une bien meilleure précision en faisant passer le range _[0 - 1V]_ à un range _[0 - 5V]_ 
 \(le _PIC 18F458_ travaille sur **5V**).      
@@ -13,6 +14,13 @@ Cette puce dispose également d'un **condensateur** _5µF_ qui permet associé a
 Par ailleurs, nous avons utilisé un seul décodeur BCD (pour 2 afficheurs) qui, associé avec 2 transistors, permet de multiplexer les 2 chiffres de la température (à savoir les dizaines et les unités). Afin d'obtenir un affichage fluide, nous jouons sur la persistance rétinienne, en effet, les écrans allumés / éteins à la fréquence de _100Hz_ (soit un temps de _10ms_). A cette fréquence, l'oeil est incapable de remarquer le clignotement des écrans.      
 
 Enfin la max232 permet de convertir le `5V` du circuit en `12V` vers le port série et inversement.
+
+###### Mode d'emploi
+Afin d'utiliser la carte, il suffit de relier le bornier en haut à gauche à `+5V / 0V (Terre)` et l'autre bornier à `+15V/-15V`. Ce dernier servant à alimenter l'ampli-op tandis que le premier sert à alimenter le reste de la carte.
+
+Ensuite, il suffit de connecter le cable série entre le port série du PCB et un ordinateur contenant l'interface JAVA et de lancer le programme JAVA sur ce PC.
+
+Sur cette interface, vous pouvez modifier le seuil d'alerte de la température mais également voir la température actuelle de la pièce (en plus de l'affichage sur les 7 segments) dans laquelle vous vous situé ainsi que le niveau d'alerte.
 
 ### Schémas:
 ###### Proteus
