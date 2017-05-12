@@ -116,4 +116,22 @@ void main()
 
 ### Code JAVA
 
+### Tests effectués et leurs résultats
+
+### Conformité au cahier des charges
+
+### Caractéristiques techniques 
+
+###### Sonde (LM35)
+
+###### PIC (18F458)
+
+###### Modules
+
+### Planning
+
+### Problèmes rencontrés et leurs solutions
+
+### Limites et améliorations 
+
 
