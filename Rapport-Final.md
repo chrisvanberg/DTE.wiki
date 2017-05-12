@@ -92,7 +92,6 @@ void main()
    delay_ms(10);
 
    while(TRUE) {
-      //delay_ms(10);
       // Read the value from A/N converter (10bits [0 => 1023])
       // And convert it to a range from 0 to 100 (°C)
       // 0.48 => (5 / 1023) * 100
@@ -107,13 +106,9 @@ void main()
       
       // sends the temperature to JAVA interface forever
       printf("DTE.temp:%d\r\n", temperature);
-      //printf("treshold update: %d\r\n", treshld);
 
       // receives treshold from JAVA interface
       gets(treshstr); // read string from rs232 (STDIN)
-      //treshstr = "30"; // prove that the problem seems to come from the terminal emulator
-      
-      //printf("treshold string: %s\r\n", treshstr);
       treshld = atoi(treshstr);
    }
 }
