@@ -166,13 +166,22 @@ Fonctionne entre `2V` et `6V` et une température comprise entre `-0°C` et `70�
 
 ###### MAX232CPE
 
+Chaque entrée reçue du port série (RS232) est convertie en TTL `5V`
+Fonctionne avec une tension de `5V` et sa vitesse peut atteindre `120kb/s`.
+
 ###### Décodeur (4511)
 
-La tension d'alimentation du décodeur se situe entre `3V` et `18V` et le courant de sortie est de `25mA`.
+La tension d'alimentation du décodeur se situe entre `2V` et `5.5V`
+Le courant de sortie est de `7.5mA`.
+
+La température de fonctionnement se situe entre `-55°C` et `125°C`.
 
 ###### Afficheurs 7 segments (me souvient plus du nom)
 
 ###### Ampli-op (LM741)
+
+Fonctionne avec une tension de `+- 15V`.
+La température de fonctionnement se situe entre `-55°C` et `125°C`.
 
 ### Planning
 
