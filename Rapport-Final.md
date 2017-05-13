@@ -1,6 +1,8 @@
 ### Descriptif du PCB et mode d'emploi : 
 
 ###### Descriptif 
+**A compléter**    
+
 Nous avons premièrement utilisé un ampli-op _LM741_ afin d'amplifier le signal de la sonde de température (_LM35_).      
 Celui-ci permet en effet d'avoir une bien meilleure précision en faisant passer le range _[0 - 1V]_ à un range _[0 - 5V]_ 
 \(le _PIC 18F458_ travaille sur **5V**).      
