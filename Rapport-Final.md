@@ -214,5 +214,6 @@ ___
 
 - Le schéma EAGLE et en particulier la réalisation du board fut particulièrement difficile. En effet il était pas aisée de placer correctement tout les composants sur le board tout en optimisant le routage. Au départ nous avions une optimisation du routage entre 60% et 70% et beaucoup de pistes ne pouvaient pas être placées sur le board (pleins de lignes jaunes dans eagle). Cela nous a fait perdre un peu de temps (environ 1 semaine).     
 Nous avons finalement remarqué que le problème venait du fait que le _schématic_ n'était pas bien réalisé dans le sens ou les composants n'était pas placés de manière optimisée.
+Nous avons donc refait une grosse partie du _schématic_ afin de mieux placer les composants et ensuite à coup de plusieurs `essais erreurs` nous avons réussi à avoir un routage de `100%`. Enfin Nous avons utilisé le site ---- qui nous a permis de vérifier que le board n'avais aucun problème (routes trop proches l'une de l'autre,...). Cela nous a notamment permis de détecter et corrigé un cinquantaine d'erreurs.
 
 ### Limites et améliorations 
