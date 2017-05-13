@@ -176,7 +176,8 @@ Le courant de sortie est de `7.5mA`.
 
 La température de fonctionnement se situe entre `-55°C` et `125°C`.
 
-###### Afficheurs 7 segments (me souvient plus du nom)
+###### Afficheurs 7 segments à cathode commune
+ Cela signifie que l'on relie la cathode commune au pôle le plus négatif de l'alimentation, et on alimente chaque segment par une tension positive.
 
 ###### Ampli-op (LM741)
 
@@ -211,4 +212,3 @@ ___
 ### Problèmes rencontrés et leurs solutions
 
 ### Limites et améliorations 
-
