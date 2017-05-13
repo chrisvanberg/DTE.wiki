@@ -210,17 +210,20 @@ La température de fonctionnement se situe entre `-55°C` et `125°C`.
  - `PASSED` / `OK`
 ### Problèmes rencontrés et leurs solutions
 
-- Le schéma EAGLE et en particulier la réalisation du board fut particulièrement difficile. En effet il était pas aisée de placer correctement tout les composants sur le board tout en optimisant le routage. Au départ nous avions une optimisation du routage entre 60% et 70% et beaucoup de pistes ne pouvaient pas être placées sur le board (pleins de lignes jaunes dans eagle). Cela nous a fait perdre un peu de temps (environ 1 semaine).     
+###### 1er problème 
+Le schéma EAGLE et en particulier la réalisation du board fut particulièrement difficile. En effet il était pas aisée de placer correctement tout les composants sur le board tout en optimisant le routage. Au départ nous avions une optimisation du routage entre 60% et 70% et beaucoup de pistes ne pouvaient pas être placées sur le board (pleins de lignes jaunes dans eagle). Cela nous a fait perdre un peu de temps (environ 1 semaine).     
 
 Nous avons finalement remarqué que le problème venait du fait que le _schématic_ n'était pas bien réalisé dans le sens ou les composants n'était pas placés de manière optimisée.     
 
-Nous avons donc refait une grosse partie du _schématic_ afin de mieux placer les composants et ensuite à coup de plusieurs `essais erreurs` nous avons réussi à avoir un routage de `100%`. Enfin Nous avons utilisé le site ---- qui nous a permis de vérifier que le board n'avais aucun problème (routes trop proches l'une de l'autre,...). Cela nous a notamment permis de détecter et corrigé un cinquantaine d'erreurs.
+Nous avons donc refait une grosse partie du _schématic_ afin de mieux placer les composants et ensuite à coup de plusieurs `essais erreurs` nous avons réussi à avoir un routage de `100%`. Enfin Nous avons utilisé le site [www.eurocircuits.com](www.eurocircuits.com) qui nous a permis de vérifier que le board n'avais aucun problème (routes trop proches l'une de l'autre,...). Cela nous a notamment permis de détecter et corrigé un cinquantaine d'erreurs.
 
-- Nous avons malencontreusement envoyé la mauvaise version du board à A.Dewulf. En effet, le projet se trouvait sur Github et le bash (terminal) indiquait que la dernière version de la branche contenant le `board` était récupérée. Seulement, ce n'était pas le cas mais nous l'avons seulement remarqué à la réception de ce dernier. Résultat, nous avons un board sans plan de masse.    
+###### 2ème problème 
+Nous avons malencontreusement envoyé la mauvaise version du board à A.Dewulf. En effet, le projet se trouvait sur Github et le bash (terminal) indiquait que la dernière version de la branche contenant le `board` était récupérée. Seulement, ce n'était pas le cas mais nous l'avons seulement remarqué à la réception de ce dernier. Résultat, nous avons un board sans plan de masse.    
 
 Il n'y avait pas tellement de solutions à ce problème. Une d'elle aurait été de commander un nouveau board (le bon cette fois ci) avec nos propres moyens mais le temps était limité car nous devions placer et souder tout les composants et tester le board afin de voir si le board reçu fonctionne bien.
 
-- Nous devions utilisé le logiciel `TinyBootloader` afin de charger le code (.hex) sur le pic. Toutefois, le logiciel ne reconnaissait pas le pic, un problème qui s'est avéré général à la plupart des groupes. Peut-être un problème dû au câble que nous avons acheter ou un problème de driver, nous ne savons pas trop. 
+###### 3ème problème 
+Nous devions utilisé le logiciel `TinyBootloader` afin de charger le code (.hex) sur le pic. Toutefois, le logiciel ne reconnaissait pas le pic, un problème qui s'est avéré général à la plupart des groupes. Peut-être un problème dû au câble que nous avons acheter ou un problème de driver, nous ne savons pas trop. 
 La solution fut d'aller chez A.Dewulf afin qu'il injecte le code dans notre pic.
 
 ### Limites et améliorations 
