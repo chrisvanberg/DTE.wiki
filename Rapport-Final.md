@@ -89,10 +89,10 @@ void checkLed(int temp, int treshld) {
 void main()
 {
    setup_adc_ports(AN0);
-   set_adc_channel(0); // A0 connectï¿½ ï¿½ l'entrï¿½e analogique
+   set_adc_channel(0); // A0 connecté l'entrée analogique
    setup_adc(ADC_CLOCK_INTERNAL);
    setup_timer_0(RTCC_INTERNAL|RTCC_DIV_1|RTCC_8_BIT); // 51,2 us overflow
-   setup_timer_1(T1_INTERNAL|T1_DIV_BY_1); //13,1 ms overflow
+   setup_timer_1(T1_INTERNAL|T1_DIV_BY_1); // 13,1 ms overflow
    setup_low_volt_detect(FALSE);
 
    int temperature;
@@ -137,9 +137,13 @@ void main()
 
 ###### Sonde (LM35)
 
+La sonde est directement calibrée en `degré Celsius`. Le voltage en sortie est linéairement proportionnel à la température (10mV / °C) en entrée.    
+La précision est de l'ordre du `demi-degré` (à 25°C) et l'on peut capturer la température sur un range de `-55 °C` à `150 °C`.
+Enfin, cette sonde fonctionne entre `4V` et `30V`.
+
 ###### PIC (18F458)
 
-###### 555
+###### NE555
 
 ###### NANDS (74AC00N) (Quelqu'un peut vérifier le nom de la puce sur la plaque ?)
 
