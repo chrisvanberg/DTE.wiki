@@ -136,7 +136,17 @@ void main()
 
 ###### PIC (18F458)
 
-###### Modules
+###### 555
+
+###### NANDS (74AC00N) (Quelqu'un peut vérifier le nom de la puce sur la plaque ?)
+
+###### MAX232
+
+###### Décodeur (4511)
+
+###### Afficheurs 7 segments
+
+###### Ampli-op (LM741)
 
 ### Planning
 
