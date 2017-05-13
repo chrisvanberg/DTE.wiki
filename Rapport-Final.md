@@ -144,7 +144,7 @@ void main()
 
 ###### Décodeur (4511)
 
-###### Afficheurs 7 segments
+###### Afficheurs 7 segments (me souvient plus du nom)
 
 ###### Ampli-op (LM741)
 
