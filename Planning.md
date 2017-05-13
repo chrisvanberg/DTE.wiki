@@ -11,8 +11,8 @@ ___
 | Montage du PCB | 4 heures | mais 2017 | Tous | Liste en cours de rédaction | `OK` |
 | Documentation Java (JAVADOC) | N/A | mais 2017 | Christophe VW.,  | [https://docs.chrisv.be/DTE/](https://docs.chrisv.be/DTE/) | `OK` |
 | Manuel d'utilisation Java | 2 heures | mais 2017 | Christophe VW., Amélie C. | ... | `NOT STARTED` |
-| Soudage | 4 heures | mais 2017 | Amélie C. | ' OK '|
-| Test Soudure | 2 heures | mais 2017 | Amélie C. | ' OK ' | 
+| Soudage | 4 heures | mais 2017 | Amélie C. | ... | ' OK '|
+| Test Soudure | 2 heures | mais 2017 | Amélie C. | ... | ' OK ' | 
 | Documentation générale | 4 heures | mais 2017 | Tous | ... | `NOT STARTED` |
 | Rapport Final | 3 heures | mais 2017 | Tous | ... | `STARTED` |
 | Présentation orale | 4 heures | mais 2017 | Tous | ... | `NOT STARTED` |
