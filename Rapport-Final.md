@@ -162,7 +162,7 @@ Elle fonctionne entre une tension de `5V` et `15V`.
 ###### NANDS (SN74LS00N)
 
 Le 74AC00 est composé de `4` Nands (2 entrée - 1 sortie / Nand).
-Fonctionne entre `2V` et `6V` et une température comprise entre `-40°C` et `85°C`.
+Fonctionne entre `2V` et `6V` et une température comprise entre `-0°C` et `70°C`.
 
 ###### MAX232CPE
 
