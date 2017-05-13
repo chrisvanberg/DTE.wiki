@@ -143,6 +143,13 @@ Enfin, cette sonde fonctionne entre `4V` et `30V`.
 
 ###### PIC (18F458)
 
+Le PIC 18F458 est un microcontrôleur 8bits.
+Fonctionne entre une température de `-40 °C` et `125 °C` et une tension de `2V` et `5.5V`.
+La fréquence d'horloge max est de `40Mhz` _(nous l'avons fait fonctionner à 20Mhz)_.
+Il dispose de 8 canaux convertisseur `analogique-numérique` et la résolution de ce convertisseur est de `10bits`.
+Il dispose également de 4 timers (`1` de 8 bits et `3` de 16 bits) ainsi que d'une mémoire flash de `32kb`.
+
+
 ###### NE555
 
 ###### NANDS (74AC00N) (Quelqu'un peut vérifier le nom de la puce sur la plaque ?)
