@@ -159,7 +159,7 @@ La 555 peut fonctionner selon 3 modes, `monostable`, `astable` et enfin `bistabl
 
 Elle fonctionne entre une tension de `5V` et `15V`. 
 
-###### NANDS (74AC00) (Quelqu'un peut vérifier le nom de la puce sur la plaque ?)
+###### NANDS (SN74LS00N)
 
 Le 74AC00 est composé de `4` Nands (2 entrée - 1 sortie / Nand).
 Fonctionne entre `2V` et `6V` et une température comprise entre `-40°C` et `85°C`.
