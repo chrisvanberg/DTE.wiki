@@ -152,11 +152,23 @@ Il dispose également de 4 timers (`1` de 8 bits et `3` de 16 bits) ainsi que d'
 
 ###### NE555
 
-###### NANDS (74AC00N) (Quelqu'un peut vérifier le nom de la puce sur la plaque ?)
+Circuit intégré utilisé pour la temporisation (minuterie).
+Il contient `23` transistors, `2` diodes et `16` résistances mais également `2` ampli-op de type `comparateur`, `1` inverseur et `1` bascule RS.
+
+La 555 peut fonctionner selon 3 modes, `monostable`, `astable` et enfin `bistable` _(nous avons utilisé le mode astable afin de faire clignoter la led d'alerte)_
+
+Elle fonctionne entre une tension de `5V` et `15V`. 
+
+###### NANDS (74AC00) (Quelqu'un peut vérifier le nom de la puce sur la plaque ?)
+
+Le 74AC00 est composé de `4` Nands (2 entrée - 1 sortie / Nand).
+Fonctionne entre `2V` et `6V` et une température comprise entre `-40°C` et `85°C`.
 
 ###### MAX232
 
 ###### Décodeur (4511)
+
+La tension d'alimentation du décodeur se situe entre `3V` et `18V` et le courant de sortie est de `25mA`.
 
 ###### Afficheurs 7 segments (me souvient plus du nom)
 
