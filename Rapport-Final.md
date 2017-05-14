@@ -258,3 +258,7 @@ Nous devions utilisé le logiciel `TinyBootloader` afin de charger le code (.hex
 La solution fut d'aller chez Monsieur A. Dewulf afin qu'il injecte le code dans notre pic.
 
 ### Limites et améliorations 
+
+La plaque étant assez petites, il est difficile d'une part de placer tout les composants d'une manière optimisée mais surtout d'agrandir les pistes. Certaines pistes sont donc assez petites ce qui les rendent fragiles mais également plus enclin à chauffer ce qui à tendance à les déformer.
+
+(Ajouter pour Java)
