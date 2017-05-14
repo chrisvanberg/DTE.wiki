@@ -23,9 +23,9 @@ Enfin la max232 permet de convertir le `5V` du circuit en `12V` vers le port sé
 ###### Mode d'emploi
 Afin d'utiliser la carte, il suffit de relier le bornier d'alimentation de la carte en haut à gauche à `+5V / 0V (Terre)` et l'autre bornier de l'ampli-op à `+15V/-15V`.
 
-Ensuite, il suffit de connecter le cable série entre le port série du PCB et un ordinateur contenant l'interface JAVA et de lancer le programme JAVA sur ce PC.
+Ensuite, il suffit de connecter le cable série entre le port série du PCB et un ordinateur contenant l'interface JAVA qui permet le contrôle du PCB.
 
-Sur cette interface, vous pouvez modifier le seuil d'alerte de la température mais également voir la température actuelle de la pièce (en plus de l'affichage sur les 7 segments) dans laquelle vous vous situé ainsi que le niveau d'alerte.
+Sur cette interface,il est possible de modifier le seuil d'alerte de la température mais également voir la température actuelle de la pièce (en plus de l'affichage sur les 7 segments) dans laquelle vous vous situé ainsi que le niveau d'alerte.
 
 ### Schémas:
 ###### Proteus
@@ -135,21 +135,22 @@ void main()
 
 **A compléter**
 
-Nous avons testé premièrement le circuit en simulation sur `Proteus` avec le code C compilé en `.hex`. Le code ne contenait pas la partie qui communique avec l'interface Java. Celle-ci a été ajoutée postérieurement dans le code.
-Cela nous a permis de remarquer que l'affichage fonctionnait bien et affichait la bonne température et que les leds d'alerte et de non-alerte fonctionnait bien comme prévu.
+Nous avons testé premièrement le circuit en simulation sur `Proteus` uniquement avec le code C compilé au format `.hex`. Le code ne contenait alors pas encore la partie qui communique avec l'interface Java.
+
+Cela nous a permis de remarquer que l'affichage fonctionnait bien et affichait la bonne température et que les leds de signalisations fonctionnaient comme prévu.
 
 Ensuite, nous avons testé une seconde fois en simulation mais cette fois-ci avec le code C complet. Nous avons à ce titre également utilisés `VSPE` (Virtual Serial Port Simulator) afin de simuler une connexion série entre la plaque et l'interface Java et `Terminal Emulator` afin de simuler l'envoi et la réception de données vers / de l'interface Java.    
 Cette dernière était à ce moment là, en cours de finalisation.
 Cela nous a permis de constater qu'il y avait un problème avec le code C qui faisait que nous ne recevions pas le `seuil` depuis l'interface Java et donc de corriger ce problème. 
-Nous avons également trouvé un bug dans Terminal Emulator. En effet, il y a 2 "champs" on l'on peut écrire du texte que l'on va envoyé vers la plaque. Seulement, 1 de ces 2 champs envoie "mal" le string (excepté lors du premier envoi) ce qui a pour conséquence que ce dernier une fois convertis en entier vaut 0 (on envoie le seuil sous forme d'un string que l'on convertis en entier).
+Nous avons également trouvé un bug dans Terminal Emulator. En effet, il y a 2 "champs" on l'on peut écrire du texte que l'on va envoyé vers la plaque. Seulement, 1 de ces 2 champs envoie "mal" les données du seuil qui, sous forme de chaîne de caractères (excepté lors du premier envoi), a pour conséquence que ce dernier une fois convertis en entier vaut 0 (on envoie le seuil sous forme d'un string que l'on convertis en entier).
 Nous avons au départ pensé que le problème se situait au niveau du code C mais ce n'était pas le cas. 
 
 ### Conformité au cahier des charges
 
 La sonde fonctionne dans la gamme de température allant de 0°C à 100°C.
 L'utilisation de la sonde pour les températures négatives n'a pas été implémenté.
-Lorsque la température atteint ou dépasse un seuil `T`, une led d'alerte (rouge) clignote. Autrement une led verte reste en permanence allumée.
-La température est affichée sur 2 afficheurs 7 segments multiplexés et à cathode commune.
+Lorsque la température atteint ou dépasse un seuil `T`, une led d'alerte (rouge) clignote sinon une led verte reste en permanence allumée.
+La température est affichée sur 2 afficheurs 7 segments à cathode commune multiplexés .
 
 _Chris tu peux mettre ce qui concerne le Java ? (Si le cahier des charges concernant l'interface Java est respecté et qu'est-ce qui est respecté)._ 
 
@@ -175,7 +176,7 @@ Il dispose également de 4 timers (`1` de 8 bits et `3` de 16 bits) ainsi que d'
 Circuit intégré utilisé pour la temporisation (minuterie).
 Il contient `23` transistors, `2` diodes et `16` résistances mais également `2` ampli-op de type `comparateur`, `1` inverseur et `1` bascule RS.
 
-La 555 peut fonctionner selon 3 modes, `monostable`, `astable` et enfin `bistable` _(nous avons utilisé le mode astable afin de faire clignoter la led d'alerte)_
+La 555 peut fonctionner sous 3 montages distincts, `monostable`, `astable` et enfin `bistable` _(nous avons utilisé le montage en mode astable afin de faire clignoter la led d'alerte)_
 
 Elle fonctionne entre une tension de `5V` et `15V`. 
 
