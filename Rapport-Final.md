@@ -141,8 +141,6 @@ Le code complet de l'interface JAVA est disponible sur notre repo Github : [http
 
 ### Tests effectués et leurs résultats  
 
-**A compléter**
-
 Nous avons testé premièrement le circuit en simulation sur `Proteus` uniquement avec le code C compilé au format `.hex`. Le code ne contenait alors pas encore la partie qui communique avec l'interface Java.
 
 Cela nous a permis de remarquer que l'affichage fonctionnait bien et affichait la bonne température et que les leds de signalisations fonctionnaient comme prévu.
@@ -209,8 +207,7 @@ La température de fonctionnement se situe entre `-55°C` et `125°C`.
 
 ###### Afficheurs 7 segments à cathode commune
 
- Cela signifie que l'on relie la cathode commune à la masse, et on alimente chaque segment par une tension positive
-
+Cela signifie que l'on relie la cathode commune à la masse, et on alimente chaque segment par une tension positive
 
 ###### Ampli-op (LM741)
 
