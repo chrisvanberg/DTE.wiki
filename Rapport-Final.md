@@ -1,3 +1,11 @@
+# Rapport Final :
+
+### Groupe 5 composé de :
+- Nathan Dolinski
+- Mathieu Rousseau
+- Christophe Van Waesberghe
+- Amélie Courtin
+
 ### Descriptif du PCB et mode d'emploi : 
 
 ###### Descriptif 
