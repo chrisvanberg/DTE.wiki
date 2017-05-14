@@ -133,6 +133,13 @@ void main()
 
 ### Conformité au cahier des charges
 
+La sonde fonctionne dans la gamme de température allant de 0°C à 100°C.
+L'utilisation de la sonde pour les températures négatives n'a pas été implémenté.
+Lorsque la température atteint ou dépasse un seuil `T`, une led d'alerte (rouge) clignote. Autrement une led verte reste en permanence allumée.
+La température est affichée sur 2 afficheurs 7 segments multiplexés et à cathode commune.
+
+_Chris tu peux ce qui concerne le Java ? (Si le cahier des charges concernant l'interface Java est respecté)._ 
+
 ### Caractéristiques techniques 
 
 ###### Sonde (LM35)
