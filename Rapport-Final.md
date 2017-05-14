@@ -131,6 +131,17 @@ void main()
 
 ### Tests effectués et leurs résultats
 
+**A compléter**
+
+Nous avons testé premièrement le circuit en simulation sur `Proteus` avec le code C compilé en `.hex`. Le code ne contenait pas la partie qui communique avec l'interface Java. Celle-ci a été ajoutée postérieurement dans le code.
+Cela nous a permis de remarquer que l'affichage fonctionnait bien et affichait la bonne température et que les leds d'alerte et de non-alerte fonctionnait bien comme prévu.
+
+Ensuite, nous avons testé une seconde fois en simulation mais cette fois-ci avec le code C complet. Nous avons à ce titre également utilisés `VSPE` (Virtual Serial Port Simulator) afin de simuler une connexion série entre la plaque et l'interface Java et `Terminal Emulator` afin de simuler l'envoi et la réception de données vers / de l'interface Java.    
+Cette dernière était à ce moment là, en cours de finalisation.
+Cela nous a permis de constater qu'il y avait un problème avec le code C qui faisait que nous ne recevions pas le `seuil` depuis l'interface Java et donc de corriger ce problème. 
+Nous avons également trouvé un bug dans Terminal Emulator. En effet, il y a 2 "champs" on l'on peut écrire du texte que l'on va envoyé vers la plaque. Seulement, 1 de ces 2 champs envoie "mal" le string (excepté lors du premier envoi) ce qui a pour conséquence que ce dernier une fois convertis en entier vaut 0 (on envoie le seuil sous forme d'un string que l'on convertis en entier).
+Nous avons au départ pensé que le problème se situait au niveau du code C mais ce n'était pas le cas. 
+
 ### Conformité au cahier des charges
 
 La sonde fonctionne dans la gamme de température allant de 0°C à 100°C.
@@ -138,7 +149,7 @@ L'utilisation de la sonde pour les températures négatives n'a pas été implé
 Lorsque la température atteint ou dépasse un seuil `T`, une led d'alerte (rouge) clignote. Autrement une led verte reste en permanence allumée.
 La température est affichée sur 2 afficheurs 7 segments multiplexés et à cathode commune.
 
-_Chris tu peux ce qui concerne le Java ? (Si le cahier des charges concernant l'interface Java est respecté)._ 
+_Chris tu peux mettre ce qui concerne le Java ? (Si le cahier des charges concernant l'interface Java est respecté et qu'est-ce qui est respecté)._ 
 
 ### Caractéristiques techniques 
 
