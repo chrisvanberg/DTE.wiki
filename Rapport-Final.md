@@ -9,9 +9,8 @@
 ### Descriptif du PCB et mode d'emploi : 
 
 ###### Descriptif 
-**A compléter**    
 
-La température est captée grâce à une sonde de température (_LM35_).
+La température est captée grâce à une sonde de température (_LM35_).     
 Nous avons utilisé un ampli-op _LM741_ afin d'amplifier le signal de la sonde de température (_LM35_).      
 Celui-ci permet en effet d'avoir une bien meilleure précision en faisant passer le range _[0 - 1V]_ à un range _[0 - 5V]_ 
 \(le _PIC 18F458_ travaille sur **5V**).      
@@ -224,13 +223,13 @@ La température de fonctionnement se situe entre `-55°C` et `125°C`.
 | Rapport Intermédiaire | 2 heures | 7 mars 2017 | Amélie C., Christophe VW. | Atom (Markdown) | `OK` |
 | Code source du PIC | 8 heures | mai 2017 | Mathieu R., Nathan D. | CCS | `OK` |
 | Interface Java | 15 heures | mai 2017 | Christophe VW., Amélie C. | Netbeans, RXTX, WindowBuilder, JANSI | `OK` |
-| Montage du PCB | 4 heures | mai 2017 | Tous | Liste en cours de rédaction | `OK` |
+| Montage du PCB | 4 heures | mai 2017 | Tous |  | `OK` |
 | Documentation Java (JAVADOC) | N/A | mai 2017 | Christophe VW.,  | [https://docs.chrisv.be/DTE/](https://docs.chrisv.be/DTE/) | `OK` |
-| Manuel d'utilisation Java | 2 heures | mai 2017 | Christophe VW., Amélie C. | ... | `NOT STARTED` |
+| Manuel d'utilisation Java | 2 heures | mai 2017 | Christophe VW., Amélie C. | ... | `OK` |
 | Soudage | 4 heures | mai 2017 | Amélie C. | ... | ' OK '|
 | Test Soudure | 2 heures | mai 2017 | Amélie C. | ... | ' OK ' | 
 | Documentation générale | 4 heures | mai 2017 | Tous | ... | `STARTED` |
-| Rapport Final | 3 heures | mai 2017 | Tous | ... | `STARTED` |
+| Rapport Final | 3 heures | mai 2017 | Tous | ... | `OK` |
 | Présentation orale | 4 heures | mai 2017 | Tous | ... | `NOT STARTED` |
 
 - Statuts :  
