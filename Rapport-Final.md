@@ -21,7 +21,7 @@ Par ailleurs, nous avons utilisé un seul décodeur BCD _4511_ (pour 2 afficheur
 Enfin la max232 permet de convertir le `5V` du circuit en `12V` vers le port série et inversement.
 
 ###### Mode d'emploi
-Afin d'utiliser la carte, il suffit de relier le bornier en haut à gauche à `+5V / 0V (Terre)` et l'autre bornier à `+15V/-15V`. Ce dernier servant à alimenter l'ampli-op tandis que le premier sert à alimenter le reste de la carte.
+Afin d'utiliser la carte, il suffit de relier le bornier d'alimentation de la carte en haut à gauche à `+5V / 0V (Terre)` et l'autre bornier de l'ampli-op à `+15V/-15V`.
 
 Ensuite, il suffit de connecter le cable série entre le port série du PCB et un ordinateur contenant l'interface JAVA et de lancer le programme JAVA sur ce PC.
 
