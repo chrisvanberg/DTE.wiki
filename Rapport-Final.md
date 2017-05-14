@@ -242,6 +242,6 @@ Il n'y avait pas tellement de solutions à ce problème. Une d'elle aurait été
 
 ###### 3ème problème 
 Nous devions utilisé le logiciel `TinyBootloader` afin de charger le code (.hex) sur le pic. Toutefois, le logiciel ne reconnaissait pas le pic, un problème qui s'est avéré général à la plupart des groupes. Peut-être un problème dû au câble que nous avons acheter ou un problème de driver, nous ne savons pas trop. 
-La solution fut d'aller chez A.Dewulf afin qu'il injecte le code dans notre pic.
+La solution fut d'aller chez Monsieur A. Dewulf afin qu'il injecte le code dans notre pic.
 
 ### Limites et améliorations 
