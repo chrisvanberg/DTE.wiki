@@ -137,8 +137,9 @@ void main()
 ```
 
 ### Code JAVA
+Le code complet de l'interface JAVA est disponible sur notre repo Github : [https://github.com/KeydownR/DTE/](https://github.com/KeydownR/DTE/) 
 
-### Tests effectués et leurs résultats
+### Tests effectués et leurs résultats  
 
 **A compléter**
 
@@ -152,6 +153,8 @@ Cela nous a permis de constater qu'il y avait un problème avec le code C qui fa
 Nous avons également trouvé un bug dans Terminal Emulator. En effet, il y a 2 "champs" on l'on peut écrire du texte que l'on va envoyé vers la plaque. Seulement, 1 de ces 2 champs envoie "mal" les données du seuil qui, sous forme de chaîne de caractères (excepté lors du premier envoi), a pour conséquence que ce dernier une fois convertis en entier vaut 0 (on envoie le seuil sous forme d'un string que l'on convertis en entier).
 Nous avons au départ pensé que le problème se situait au niveau du code C mais ce n'était pas le cas. 
 
+Concernant le code de l'interface JAVA, nous avons effectué des test unitaires sur le modèle de notre application afin de nous assurez que le traitement et le stockage des informations envoyée par le contrôleur est réalisée correctement et sans erreur de traitement.
+
 ### Conformité au cahier des charges
 
 La sonde fonctionne dans la gamme de température allant de 0°C à 100°C.
@@ -159,7 +162,7 @@ L'utilisation de la sonde pour les températures négatives n'a pas été implé
 Lorsque la température atteint ou dépasse un seuil `T`, une led d'alerte (rouge) clignote sinon une led verte reste en permanence allumée.
 La température est affichée sur 2 afficheurs 7 segments à cathode commune multiplexés .
 
-_Chris tu peux mettre ce qui concerne le Java ? (Si le cahier des charges concernant l'interface Java est respecté et qu'est-ce qui est respecté)._ 
+Concernant l'interface JAVA, l'ensemble des points mentionnés dans le cahier des charges ont été implémentés.  
 
 ### Caractéristiques techniques 
 
@@ -263,4 +266,6 @@ La plaque étant assez petites, il est difficile d'une part de placer tout les c
 Dans l'état actuelle des choses, les températures négatives ne sont pas supportées. Or, la sonde (LM35) supporte bel et bien les températures négatives. Une amélioration serait d'aller modifier le code C afin de les supporter. 
 Nous pourrions également récupérer la température dans un `float` plutôt qu'un `int` afin de supporte les demi degrés et donc de gagner en précision.
 
-(Ajouter pour Java)
+Concernant l'interface JAVA, nous avions imaginé l'implémentation d'un graphique pour montrer l'évolution de la température au cours du temps. Actuellement chaque changement de température et de niveau d'alerte est enregistré dans un historique. Il n'y à plus que la partie "visuel" à implémenter pour pouvoir réaliser cet amélioration.
+
+L'interface étant réalisée en fonction du pattern MVC. Une interface console était également prévue, cependant nous avons dus nous concentrer sur le respect du cahier des charge afin de terminer le projet à temps. 
