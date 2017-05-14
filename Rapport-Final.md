@@ -168,7 +168,7 @@ Le PIC 18F458 est un microcontrôleur 8bits.
 Fonctionne entre une température de `-40 °C` et `125 °C` et une tension de `2V` et `5.5V`.
 La fréquence d'horloge max est de `40Mhz` _(nous l'avons fait fonctionner à 20Mhz)_.
 Il dispose de 8 canaux convertisseur `analogique-numérique` et la résolution de ce convertisseur est de `10bits`.
-Il dispose également de 4 timers (`1` de 8 bits et `3` de 16 bits) ainsi que d'une mémoire flash de `32kb`.
+Il dispose également de 4 temporisateurs (`1` de 8 bits et `3` de 16 bits) ainsi que d'une mémoire flash de `32kb`.
 
 
 ###### NE555
@@ -198,6 +198,7 @@ Le courant de sortie est de `7.5mA`.
 La température de fonctionnement se situe entre `-55°C` et `125°C`.
 
 ###### Afficheurs 7 segments à cathode commune
+
  Cela signifie que l'on relie la cathode commune à la masse, et on alimente chaque segment par une tension positive
 
 
@@ -232,16 +233,17 @@ La température de fonctionnement se situe entre `-55°C` et `125°C`.
 ### Problèmes rencontrés et leurs solutions
 
 ###### 1er problème 
-Le schéma EAGLE et en particulier la réalisation du board fut particulièrement difficile. En effet il était pas aisée de placer correctement tout les composants sur le board tout en optimisant le routage. Au départ nous avions une optimisation du routage entre 60% et 70% et beaucoup de pistes ne pouvaient pas être placées sur le board (pleins de lignes jaunes dans eagle). Cela nous a fait perdre un peu de temps (environ 1 semaine).     
+
+La réalisation de la plaquette sous EAGLE fut particulièrement difficile. En effet il était pas aisée de placer correctement tout les composants sur la plaquette tout en optimisant le routage. Au départ nous avions une optimisation du routage entre 60% et 70% et ainsi beaucoup de pistes ne pouvaient être tracées. Cela nous fit perdre un peu de temps (environ 1 semaine).     
 
 Nous avons finalement remarqué que le problème venait du fait que le _schématic_ n'était pas bien réalisé dans le sens ou les composants n'était pas placés de manière optimisée.     
 
-Nous avons donc refait une grosse partie du _schématic_ afin de mieux placer les composants et ensuite à coup de plusieurs `essais erreurs` nous avons réussi à avoir un routage de `100%`. Enfin Nous avons utilisé le site [www.eurocircuits.com](www.eurocircuits.com) qui nous a permis de vérifier que le board n'avais aucun problème (routes trop proches l'une de l'autre,...). Cela nous a notamment permis de détecter et corrigé un cinquantaine d'erreurs.
+Nous avons donc refait une grosse partie du _schématic_ afin de mieux placer les composants et ensuite à coup de plusieurs `essais erreurs` nous avons réussi à avoir un routage de `100%`. Enfin Nous avons utilisé le site [www.eurocircuits.com](www.eurocircuits.com) qui nous a permis de vérifier que la plaquette n'avais aucun problème (routes trop proches l'une de l'autre,...). Cela nous a notamment permis de détecter et corrigé un cinquantaine d'erreurs.
 
 ###### 2ème problème 
-Nous avons malencontreusement envoyé la mauvaise version du board à A.Dewulf. En effet, le projet se trouvait sur Github et le bash (terminal) indiquait que la dernière version de la branche contenant le `board` était récupérée. Seulement, ce n'était pas le cas mais nous l'avons seulement remarqué à la réception de ce dernier. Résultat, nous avons un board sans plan de masse.    
+Nous avons malencontreusement envoyé la mauvaise version de la plaquette à A.Dewulf. En effet, le projet se trouvait sur Github et le bash (terminal) indiquait que la dernière version de la branche contenant le `board` était récupérée. Seulement, ce n'était pas le cas mais nous l'avons seulement remarqué à la réception de ce dernier. Résultat, nous avons une plaquette sans plan de masse.    
 
-Il n'y avait pas tellement de solutions à ce problème. Une d'elle aurait été de commander un nouveau board (le bon cette fois ci) avec nos propres moyens mais le temps était limité car nous devions placer et souder tout les composants et tester le board afin de voir si le board reçu fonctionne bien.
+Il n'y avait pas tellement de solutions à ce problème. Une d'elle aurait été de commander une nouvelle plaquette (le bon cette fois ci) avec nos propres moyens mais le temps nous était trop limité car nous devions placer et souder tout les composants et tester la plaquette afin de voir si la plaquette reçu fonctionne bien.
 
 ###### 3ème problème 
 Nous devions utilisé le logiciel `TinyBootloader` afin de charger le code (.hex) sur le pic. Toutefois, le logiciel ne reconnaissait pas le pic, un problème qui s'est avéré général à la plupart des groupes. Peut-être un problème dû au câble que nous avons acheter ou un problème de driver, nous ne savons pas trop. 
