@@ -9,7 +9,7 @@ Celui-ci permet en effet d'avoir une bien meilleure précision en faisant passer
 \(le _PIC 18F458_ travaille sur **5V**).      
 En effet, en utilisant une résistance R3 de 4kOhm et une autre R2 de 1kOhm, nous obtenons un gain de 5X : `Gain = 1 + 4/1`
 
-Ensuite, nous avons utilisés une 555 afin de faire clignoter la led rouge en cas d'alerte. Il est en effet, plus "propre" d'utiliser le matériel que nous avons à disposition et que nous avons de plus étudier au cours plutôt que de gérer le clignotement de manière logiciel. Une Nand permet de passer la 555 en mode `reset` _(ce qui éteint la led rouge)_ lorsque la led verte allumée.         
+Ensuite, nous avons utilisés une 555 afin de faire clignoter la led rouge en cas d'alerte. Nous avons choisi de privilégier la gestion par électronique plutôt que par logiciel étant donner le cadre du cours et ainsi  d'utiliser le matériel que nous avions à disposition et que nous avons pu étudier lors des cours. Une Nand permet de passer la 555 en mode `reset` _(ce qui éteint la led rouge)_ lorsque la led verte allumée.         
      
 La _555_ dispose de **2 résistances** (_1k_ et _100k_) ce qui permet d'avoir un rapport de forme de _+/- 50%_. Par conséquent, le temps haut (led allumée) est égale au temps bas (led éteinte).     
 Cette puce dispose également d'un **condensateur** _5µF_ qui permet associé aux résistances d'obtenir une fréquence de _1Hz_, soit un clignotement toute les secondes.
