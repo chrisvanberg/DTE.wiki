@@ -260,4 +260,7 @@ La solution fut d'aller chez Monsieur A. Dewulf afin qu'il injecte le code dans 
 
 La plaque étant assez petites, il est difficile d'une part de placer tout les composants d'une manière optimisée mais surtout d'agrandir les pistes. Certaines pistes sont donc assez petites ce qui les rendent fragiles mais également plus enclin à chauffer ce qui à tendance à les déformer.
 
+Dans l'état actuelle des choses, les températures négatives ne sont pas supportées. Or, la sonde (LM35) supporte bel et bien les températures négatives. Une amélioration serait d'aller modifier le code C afin de les supporter. 
+Nous pourrions également récupérer la température dans un `float` plutôt qu'un `int` afin de supporte les demi degrés et donc de gagner en précision.
+
 (Ajouter pour Java)
