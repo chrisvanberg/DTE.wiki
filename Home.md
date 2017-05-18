@@ -1,6 +1,9 @@
 <img src="https://docs.chrisv.be/DTE/DTE.svg" alt="DTE Logo" width="100%" height="144">
 
 ___
+# DTE ( Digital Temperature Equipment )
+[EPHEC](http://www.ephec.be/cours-du-jours/nos-formations/informatique-3) - 2016/17 - T207 Digital Electronics, signal management. - Group 05
+
 
 # Table des matières
 1. [**Acceuil**](https://github.com/KeydownR/DTE/wiki)
