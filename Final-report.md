@@ -1,4 +1,10 @@
-# Rapport Final :
+<img src="https://dte.chrisv.be/dte.svg" alt="DTE Logo" width="100%" height="144">
+
+___
+# DTE ( Digital Temperature Equipment )
+[EPHEC](http://www.ephec.be/cours-du-jours/nos-formations/informatique-3) - 2016/17 - T207 Digital Electronics, signal management. - Group 05
+
+## Rapport Final :
 
 ### Groupe 5 composé de :
 - Nathan Dolinski
