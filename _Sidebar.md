@@ -1,4 +1,4 @@
-<img src="https://docs.chrisv.be/DTE/DTE.svg" alt="DTE Logo" width="100%" height="78">
+<img src="https://docs.chrisv.be/dte/dte.svg" alt="DTE Logo" width="100%" height="78">
 
 1. [**Acceuil**](https://github.com/KeydownR/DTE/wiki)
 1. **Rapport & Documents**  
