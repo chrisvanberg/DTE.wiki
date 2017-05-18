@@ -6,7 +6,7 @@ ___
 
 # Table of contents
 1. [**Home**](https://github.com/KeydownR/DTE/wiki)
-1. [**Rapport Intermédiaire**](https://github.com/KeydownR/DTE/wiki/Interim-report)
+1. [**Interim report**](https://github.com/KeydownR/DTE/wiki/Interim-report)
 1. [**Final report**](https://github.com/KeydownR/DTE/wiki/Final-report)
 1. [**Planning**](https://github.com/KeydownR/DTE/wiki/Planning)
 1. [**JAVA Interface**](https://github.com/KeydownR/DTE/wiki/JAVA-Interface)
