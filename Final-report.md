@@ -1,46 +1,44 @@
-<img src="https://dte.chrisv.be/dte.svg" alt="DTE Logo" width="100%" height="144">
+<img src="https://docs.chrisv.be/dte/dte.svg" alt="DTE Logo" width="100%" height="144">
 
 ___
 # DTE ( Digital Temperature Equipment )
 [EPHEC](http://www.ephec.be/cours-du-jours/nos-formations/informatique-3) - 2016/17 - T207 Digital Electronics, signal management. - Group 05
 
-## Rapport Final :
+## Final report of [DTE v1.0](https://github.com/KeydownR/DTE/releases/tag/v1.0) :
 
-### Groupe 5 composé de :
-- Nathan Dolinski
-- Mathieu Rousseau
-- Christophe Van Waesberghe
-- Amélie Courtin
+### Team
+- **Chris Van Waesberghe** ([contact@chris.be](mailto:contact@chrisv.be)) - JAVA
+- **Nathan Dolinski** ([n.dolinski@students.ephec.be](n.dolinski@students.ephec.be)) - PROTEUS / EAGLE
+- **Mathieu Rousseau** ([m.rousseau@students.ephec.be](m.rousseau@students.ephec.be)) - PROTEUS / EAGLE / CCS
+- **Amélie Courtin** ([a.courtin@students.ephec.be](a.courtin@students.ephec.be)) - WELDS / JAVA
 
-### Descriptif du PCB et mode d'emploi : 
+### PCB description and instructions : 
 
-###### Descriptif 
+#### Description 
+The temperature is measured by a temperature sensor (_LM35_).
+We used an _LM741_ amplifier to amplify the signal from the temperature probe (_LM35_).
+This allows such a better accuracy by passing the range _[0 - 1V]_ to a range _[0 - 5V]_ (the PIC _18F458_ works on `5V`).
+Indeed, using a resistor R3 of 4kOhm and another R2 of 1kOhm, we obtain a gain of 5X: `Gain = 1 + 4/1`
 
-La température est captée grâce à une sonde de température (_LM35_).     
-Nous avons utilisé un ampli-op _LM741_ afin d'amplifier le signal de la sonde de température (_LM35_).      
-Celui-ci permet en effet d'avoir une bien meilleure précision en faisant passer le range _[0 - 1V]_ à un range _[0 - 5V]_ 
-\(le _PIC 18F458_ travaille sur **5V**).      
-En effet, en utilisant une résistance R3 de 4kOhm et une autre R2 de 1kOhm, nous obtenons un gain de 5X : `Gain = 1 + 4/1`
+We chose to focus on management by electronics rather than by software being given the framework of the course and thus to use the material that we had available and that we were able to study during the courses.
+Thus, we used a 555 in order to make the red led flash in case of alert.
+A Nand allows to pass the 555 in the `reset` mode _(which turns off the red led)_  when the green led is on.        
 
-Nous avons choisi de privilégier la gestion par électronique plutôt que par logiciel étant donner le cadre du cours et ainsi  d'utiliser le matériel que nous avions à disposition et que nous avons pu étudier lors des cours.
-Ainsi, nous avons utilisés une 555 afin de faire clignoter la led rouge en cas d'alerte.
-Une Nand permet de passer la 555 en mode `reset` _(ce qui éteint la led rouge)_ lorsque la led verte allumée.         
-     
-La _555_ dispose de **2 résistances** (_1k_ et _100k_) ce qui permet d'avoir un rapport de forme de _+/- 50%_. Par conséquent, le temps haut (led allumée) est égale au temps bas (led éteinte).     
-Cette puce dispose également d'un **condensateur** _5µF_ qui permet associé aux résistances d'obtenir une fréquence de _1Hz_, soit un clignotement toute les secondes.
+The _555_ has **2 resistors** (_1k_ and _100k_) which allows to have a form ratio of _+/- 50%_. Therefore, the high time (led on) is equal to the low time (led off).
+This chip also has a _5μF_ **capacitor** which allows the resistors to obtain a frequency of 1Hz, or one blink every second.
 
-Par ailleurs, nous avons utilisé un seul décodeur BCD _4511_ (pour 2 afficheurs) qui, associé avec 2 transistors, permet de multiplexer les 2 chiffres de la température (à savoir les dizaines et les unités). Afin d'obtenir un affichage fluide, nous jouons sur la persistance rétinienne, en effet, les écrans allumés / éteins à la fréquence de _100Hz_ (soit un temps de _10ms_). A cette fréquence, l'oeil est incapable de remarquer le clignotement des écrans.      
+In addition, we have used a single BCD _4511_ decoder (for 2 displays) which, coupled with 2 transistors, allows multiplexing of the 2 digits of the temperature (ie tens and units). In order to obtain a fluid display, we play on the retinal persistence, indeed, the screens turned on / off at the frequency of _100Hz_ (time of _10ms_). At this frequency, the eye is unable to notice the blinking of the screens.
 
-Enfin la max232 permet de convertir le `5V` du circuit en `12V` vers le port série et inversement.
+Finally the max232 can convert the `5V` of the circuit into `12V` to the serial port and vice versa.
 
-###### Mode d'emploi
-Afin d'utiliser la carte, il suffit de relier le bornier d'alimentation de la carte en haut à gauche à `+5V / 0V (Terre)` et l'autre bornier de l'ampli-op à `+15V/-15V`.
+###### Manual
+In order to use the PCB, simply connect the power supply terminal of the card in the upper left corner to `+5V/0V` (Ground) and the other terminal of the amplifier to `+15V/-15V`.
 
-Ensuite, il suffit de connecter le cable série entre le port série du PCB et un ordinateur contenant l'interface JAVA qui permet le contrôle du PCB.
+Then, simply connect the serial cable between the serial port of the PCB and a computer containing the JAVA interface that allows control of the PCB.
 
-Sur cette interface,il est possible de modifier le seuil d'alerte de la température mais également voir la température actuelle de la pièce (en plus de l'affichage sur les 7 segments) dans laquelle vous vous situé ainsi que le niveau d'alerte.
+On this interface it is possible to modify the temperature alert threshold but also to see the current temperature of the room (in addition to the display on the 7 segments) in which you are located and the alert level .
 
-### Schémas:
+### Schemes:
 ###### Proteus
 ![Schéma Proteus](http://i.imgur.com/MbGR9cL.png)
 ###### Eagle - Schematic
@@ -48,55 +46,53 @@ Sur cette interface,il est possible de modifier le seuil d'alerte de la tempéra
 ###### Eagle - Board
 ![Schéma Board](https://dte.chrisv.be/board.png)
 
-### Tests effectués et leurs résultats  
+### Tests carried out and their results
+We first tested the simulation circuit on `Proteus` only with the C code compiled in `.hex` format. The code did not yet contain the part that communicates with the Java interface.
 
-Nous avons testé premièrement le circuit en simulation sur `Proteus` uniquement avec le code C compilé au format `.hex`. Le code ne contenait alors pas encore la partie qui communique avec l'interface Java.
+This allowed us to notice that the display worked well and displayed the right temperature and that the signal LEDs were working as expected.
 
-Cela nous a permis de remarquer que l'affichage fonctionnait bien et affichait la bonne température et que les leds de signalisations fonctionnaient comme prévu.
+Then we tested a second time in simulation but this time with the full C code. We also used Virtual Serial Port Simulator (`VSPE`) to simulate a serial connection between the plate and the Java interface and `Terminal Emulator` to simulate sending and receiving data to / from the Java interface.
+The latter was at that time, being finalized.
+This allowed us to see that there was a problem with the C code which caused us not to receive the `threshold` from the Java interface and thus to correct this problem.
+We also found a bug in Terminal Emulator. Indeed, there are 2 "fields" one can write text that will be sent to the plate. Only one of these two fields sends the threshold data "badly" which, in the form of a string (except for the first sending), results in the latter once converted to an integer value of 0 (the threshold is sent under Form of a string that is converted into an integer).
+We originally thought the problem was at Code C level but it was not.
 
-Ensuite, nous avons testé une seconde fois en simulation mais cette fois-ci avec le code C complet. Nous avons à ce titre également utilisés `VSPE` (Virtual Serial Port Simulator) afin de simuler une connexion série entre la plaque et l'interface Java et `Terminal Emulator` afin de simuler l'envoi et la réception de données vers / de l'interface Java.    
-Cette dernière était à ce moment là, en cours de finalisation.
-Cela nous a permis de constater qu'il y avait un problème avec le code C qui faisait que nous ne recevions pas le `seuil` depuis l'interface Java et donc de corriger ce problème. 
-Nous avons également trouvé un bug dans Terminal Emulator. En effet, il y a 2 "champs" on l'on peut écrire du texte que l'on va envoyé vers la plaque. Seulement, 1 de ces 2 champs envoie "mal" les données du seuil qui, sous forme de chaîne de caractères (excepté lors du premier envoi), a pour conséquence que ce dernier une fois convertis en entier vaut 0 (on envoie le seuil sous forme d'un string que l'on convertis en entier).
-Nous avons au départ pensé que le problème se situait au niveau du code C mais ce n'était pas le cas. 
+Concerning the code of the JAVA interface, we have carried out unit tests on the model of our application in order to make sure that the processing and storage of the information sent by the controller is carried out correctly and without processing error.
 
-Concernant le code de l'interface JAVA, nous avons effectué des test unitaires sur le modèle de notre application afin de nous assurez que le traitement et le stockage des informations envoyée par le contrôleur est réalisée correctement et sans erreur de traitement.
+### Compliance with the specifications
+The probe operates in the temperature range from 0 ° C to 100 ° C.
+The use of the probe for negative temperatures has not been implemented.
+When the temperature reaches or exceeds a `T` threshold, an alert LED (red) flashes, otherwise a green LED remains permanently on.
+The temperature is displayed on 2 multiplexed 7-segment common cathode displays.
 
-### Conformité au cahier des charges
+Concerning the JAVA interface, all the points mentioned in the specifications have been implemented.
 
-La sonde fonctionne dans la gamme de température allant de 0°C à 100°C.
-L'utilisation de la sonde pour les températures négatives n'a pas été implémenté.
-Lorsque la température atteint ou dépasse un seuil `T`, une led d'alerte (rouge) clignote sinon une led verte reste en permanence allumée.
-La température est affichée sur 2 afficheurs 7 segments à cathode commune multiplexés .
+### Problems encountered and their solutions
 
-Concernant l'interface JAVA, l'ensemble des points mentionnés dans le cahier des charges ont été implémentés.  
+###### First problem 
+The realization of the PCB under EAGLE was particularly difficult. Indeed it was not easy to correctly place all the components on the plate while optimizing the routing. Initially we had an optimization of the routing between 60% and 70% and thus many tracks could not be traced. This caused us to lose a little time (about 1 week).
 
-### Problèmes rencontrés et leurs solutions
+We finally noticed that the problem came from the fact that the _schematic_ was not realized in the sense that the components were not placed in an optimized way.
 
-###### 1er problème 
+So we rewrote a lot of the _schematic_ in order to better place the components and then after several `trial errors` we managed to have a routing of` 100% `.  
+Finally we used the site [www.eurocircuits.com](www.eurocircuits.com) which allowed us to verify that the PCB had no problem (roads too close to each other, ...) . This let us to detect and correct fifty errors.
 
-La réalisation de la plaque sous EAGLE fut particulièrement difficile. En effet il était pas aisée de placer correctement tout les composants sur la plaque tout en optimisant le routage. Au départ nous avions une optimisation du routage entre 60% et 70% et ainsi beaucoup de pistes ne pouvaient être tracées. Cela nous fit perdre un peu de temps (environ 1 semaine).     
+###### Second problem 
+We unfortunately sent the wrong version of the PC to A.Dewulf. Indeed, the project was on Github and the bash (terminal) indicated that the last version of the branch containing the `board` was retrieved. Only, it was not the case but we only noticed it at the reception of the PCB. Result, we have a plate without ground plane.
 
-Nous avons finalement remarqué que le problème venait du fait que le _schématic_ n'était pas bien réalisé dans le sens ou les composants n'était pas placés de manière optimisée.     
+There were not so many solutions to this problem. One of it would have been to order a new PCB (the good this time) but the time was too limited because we had to place and weld all the components and test the plate to see if the plate works.
 
-Nous avons donc refait une grosse partie du _schématic_ afin de mieux placer les composants et ensuite à coup de plusieurs `essais erreurs` nous avons réussi à avoir un routage de `100%`. Enfin Nous avons utilisé le site [www.eurocircuits.com](www.eurocircuits.com) qui nous a permis de vérifier que la plaque n'avais aucun problème (routes trop proches l'une de l'autre,...). Cela nous a notamment permis de détecter et corrigé un cinquantaine d'erreurs.
+###### Third problem
+We had to use the `TinyBootloader` software to load the code (.hex) into the peak. However, the software did not recognize the peak, a problem that was found to be general to most groups. Perhaps a problem due to the cable we buy or a driver problem, we do not know too much.
+The solution was to go to Mr. A. Dewulf to inject the code into our micro-controller.
 
-###### 2ème problème 
-Nous avons malencontreusement envoyé la mauvaise version de la plaque à A.Dewulf. En effet, le projet se trouvait sur Github et le bash (terminal) indiquait que la dernière version de la branche contenant le `board` était récupérée. Seulement, ce n'était pas le cas mais nous l'avons seulement remarqué à la réception de ce dernier. Résultat, nous avons une plaquette sans plan de masse.    
+### Limitations and improvements
 
-Il n'y avait pas tellement de solutions à ce problème. Une d'elle aurait été de commander une nouvelle plaquette (le bon cette fois ci) avec nos propres moyens mais le temps nous était trop limité car nous devions placer et souder tout les composants et tester la plaque afin de voir si la plaque reçu fonctionne bien.
+The PCB is quite small, it is difficult on the one hand to place all the components in an optimized manner but especially to enlarge the tracks. Some tracks are therefore quite small which make them fragile but also more prone to heat which tends to distort them.
 
-###### 3ème problème 
-Nous devions utilisé le logiciel `TinyBootloader` afin de charger le code (.hex) sur le pic. Toutefois, le logiciel ne reconnaissait pas le pic, un problème qui s'est avéré général à la plupart des groupes. Peut-être un problème dû au câble que nous avons acheter ou un problème de driver, nous ne savons pas trop. 
-La solution fut d'aller chez Monsieur A. Dewulf afin qu'il injecte le code dans notre pic.
+For now, negative temperatures are not supported. However, the probe (LM35) does support the negative temperatures. An improvement would be to go modify the C code in order to support them.
+We could also retrieve the temperature in a `float` rather than an` int` in order to support the half degrees and thus gain in precision.
 
-### Limites et améliorations 
+Concerning the JAVA interface, we had imagined the implementation of a graph to show the evolution of the temperature over time. Currently, each temperature change and alert level is recorded in a history. There is only the "visual" part to implement in order to achieve this improvement.
 
-La plaque étant assez petites, il est difficile d'une part de placer tout les composants d'une manière optimisée mais surtout d'agrandir les pistes. Certaines pistes sont donc assez petites ce qui les rendent fragiles mais également plus enclin à chauffer ce qui à tendance à les déformer.
-
-Dans l'état actuelle des choses, les températures négatives ne sont pas supportées. Or, la sonde (LM35) supporte bel et bien les températures négatives. Une amélioration serait d'aller modifier le code C afin de les supporter. 
-Nous pourrions également récupérer la température dans un `float` plutôt qu'un `int` afin de supporte les demi degrés et donc de gagner en précision.
-
-Concernant l'interface JAVA, nous avions imaginé l'implémentation d'un graphique pour montrer l'évolution de la température au cours du temps. Actuellement chaque changement de température et de niveau d'alerte est enregistré dans un historique. Il n'y à plus que la partie "visuel" à implémenter pour pouvoir réaliser cet amélioration.
-
-L'interface étant réalisée en fonction du pattern MVC. Une interface console était également prévue, cependant nous avons dus nous concentrer sur le respect du cahier des charge afin de terminer le projet à temps. 
+The interface is realized according to the MVC pattern. A console interface was also planned, however we had to concentrate on compliance with the specifications in order to complete the project on time.
