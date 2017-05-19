@@ -1,5 +1,3 @@
-<img src="https://docs.chrisv.be/DTE/DTE.svg" alt="DTE Logo" width="100%" height="144">
-
 <img src="https://docs.chrisv.be/dte/dte.svg" alt="DTE Logo" width="100%" height="144">
 
 ___
